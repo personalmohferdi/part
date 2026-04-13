@@ -1,0 +1,171 @@
+Berikut ringkasan **command-command terminal (Artisan/Composer) yang umum kamu pakai di project Laravel Inventory ini** untuk dijadikan guide. Saya susun per kebutuhan (fitur) dan contoh konkretnya.
+
+> Catatan: semua command dijalankan dari root project (folder yang ada `artisan`).
+
+---
+
+## 1) Setup / Jalankan project
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan serve
+```
+
+Kalau pakai Vite (kadang ada):
+```bash
+npm install
+npm run dev
+```
+
+---
+
+## 2) Database: migrate / refresh / seeding
+Jalankan migration:
+```bash
+php artisan migrate
+```
+
+Reset database + migrate ulang:
+```bash
+php artisan migrate:fresh
+```
+
+Reset + migrate + seed (kalau ada seeder):
+```bash
+php artisan migrate:fresh --seed
+```
+
+Rollback 1 langkah:
+```bash
+php artisan migrate:rollback
+```
+
+---
+
+## 3) Buat Controller
+```bash
+php artisan make:controller ItemController
+php artisan make:controller LendingController
+php artisan make:controller DashboardController
+```
+
+Controller resource (CRUD lengkap):
+```bash
+php artisan make:controller CategoryController --resource
+```
+
+---
+
+## 4) Buat Model + Migration
+Model + migration sekaligus:
+```bash
+php artisan make:model Item -m
+php artisan make:model Lending -m
+```
+
+Migration saja:
+```bash
+php artisan make:migration add_borrower_name_to_lendings_table
+```
+
+---
+
+## 5) Buat Middleware (Role/Permission)
+Buat middleware:
+```bash
+php artisan make:middleware RoleMiddleware
+```
+
+---
+
+## 6) Export Excel (Maatwebsite Excel)
+Install package (kalau belum):
+```bash
+composer require maatwebsite/excel
+```
+
+Buat class export:
+```bash
+php artisan make:export ItemsExport
+php artisan make:export LendingsExport
+php artisan make:export UsersExport
+```
+
+(Opsional) publish config:
+```bash
+php artisan vendor:publish --provider="Maatwebsite\Excel\ExcelServiceProvider"
+```
+
+---
+
+## 7) Buat Request Validation (opsional best practice)
+Kalau mau rapihin validasi dari controller ke FormRequest:
+```bash
+php artisan make:request StoreItemRequest
+php artisan make:request UpdateItemRequest
+php artisan make:request StoreLendingRequest
+```
+
+---
+
+## 8) View / Component (kalau dibutuhkan)
+Buat component Blade:
+```bash
+php artisan make:component Navbar
+```
+
+---
+
+## 9) Debugging routes & cache
+Lihat semua route:
+```bash
+php artisan route:list
+```
+
+Filter route tertentu:
+```bash
+php artisan route:list --name=lendings
+php artisan route:list --name=items
+```
+
+Clear cache (ini sering dipakai kalau perubahan tidak kebaca):
+```bash
+php artisan optimize:clear
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+```
+
+---
+
+## 10) Tinker (cek data cepat)
+Buka Tinker:
+```bash
+php artisan tinker
+```
+
+Contoh cek cepat:
+```php
+\App\Models\Item::count();
+\App\Models\Lending::latest()->first();
+```
+
+---
+
+## 11) PHPUnit test (kalau ada testing)
+```bash
+php artisan test
+```
+
+---
+
+## 12) Storage link (kalau upload file/gambar)
+Kalau nanti ada fitur upload:
+```bash
+php artisan storage:link
+```
+
+---
+
+Kalau kamu mau, saya bisa rapihkan jadi “Guide” yang lebih enak dibaca (format README) dengan urutan: **setup → migration → membuat fitur (controller/model/middleware/export) → debugging**. Kamu juga bisa sebut kamu pakai Laravel versi berapa (9/10/11) biar contoh register middleware dan struktur file saya sesuaikan.
